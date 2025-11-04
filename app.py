@@ -37,6 +37,7 @@ class KDramaListResource(Resource):
         return [{'id': k.id, 'title': k.title, 'director': k.director, 'genre': k.genre, 'year': k.year} for k in kdramas]
 
     def post(self):
+        # This endpoint adds a new K-Drama to the database
         args = kdrama_parser.parse_args()
         new_kdrama = KDrama(title=args['title'], director=args['director'], genre=args['genre'], year=args['year'])
         db.session.add(new_kdrama)
